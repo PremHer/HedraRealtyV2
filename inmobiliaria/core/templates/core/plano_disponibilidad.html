@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plano de Disponibilidad - {{ proyecto.nombre }}</title>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            padding: 20px;
+        }
+        .lote {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .lote-disponible { background-color: #d4edda; }
+        .lote-vendido { background-color: #f8d7da; }
+        .lote-reservado { background-color: #fff3cd; }
+        .manzana-container {
+            margin-bottom: 30px;
+            border: 1px solid #000;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        h2 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Plano de Disponibilidad: {{ proyecto.nombre }}</h1>
+
+    {% for manzana, lotes_en_manzana in lotes_por_manzana.items %}
+        <div class="manzana-container">
+            <h2>Manzana: {{ manzana }}</h2>
+            <div class="grid-container">
+                {% for lote in lotes_en_manzana %}
+                    <div class="lote lote-{{ lote.estado }}">
+                        <strong>Lote: {{ lote.numero_lote }}</strong><br>
+                        Área: {{ lote.area }} m²<br>
+                        Precio: S/ {{ lote.precio|floatformat:2 }}<br>
+                        <em>{{ lote.get_estado_display }}</em>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay lotes registrados para este proyecto.</p>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contrato de Compraventa</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 40px; }
+        h1 { text-align: center; }
+        .clausula { margin-bottom: 20px; }
+        .firma { margin-top: 80px; text-align: center; }
+        .firma-linea { border-top: 1px solid #000; width: 250px; margin: 0 auto; padding-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>CONTRATO DE COMPRAVENTA DE LOTE DE TERRENO</h1>
+
+    <p>
+        Conste por el presente documento el Contrato de Compraventa que celebran:
+    </p>
+    <p>
+        <strong>DE UNA PARTE:</strong> La empresa INMOBILIARIA XYZ S.A.C., con RUC N° 20XXXXXXXXX, con domicilio en Av. Siempre Viva 123, debidamente representada por su Gerente General, el Sr. John Doe, identificado con DNI N° XXXXXXXX, a quien en adelante se le denominará <strong>LA VENDEDORA</strong>.
+    </p>
+    <p>
+        <strong>DE OTRA PARTE:</strong> El Sr(a). <strong>{{ venta.cliente.nombre_completo }}</strong>, identificado(a) con DNI N° <strong>{{ venta.cliente.dni }}</strong>, con domicilio en <strong>{{ venta.cliente.direccion }}</strong>, a quien en adelante se le denominará <strong>EL COMPRADOR</strong>.
+    </p>
+
+    <div class="clausula">
+        <h3>CLÁUSULA PRIMERA: ANTECEDENTES</h3>
+        <p>
+            <strong>LA VENDEDORA</strong> es propietaria del proyecto inmobiliario denominado "{{ venta.lote.proyecto.nombre }}", ubicado en {{ venta.lote.proyecto.ubicacion }}.
+        </p>
+    </div>
+
+    <div class="clausula">
+        <h3>CLÁUSULA SEGUNDA: OBJETO DEL CONTRATO</h3>
+        <p>
+            Por el presente contrato, <strong>LA VENDEDORA</strong> da en venta real y enajenación perpetua a <strong>EL COMPRADOR</strong>, el lote de terreno descrito a continuación:
+            <ul>
+                <li>Proyecto: {{ venta.lote.proyecto.nombre }}</li>
+                <li>Manzana: {{ venta.lote.manzana }}</li>
+                <li>Lote: {{ venta.lote.numero_lote }}</li>
+                <li>Área: {{ venta.lote.area }} m²</li>
+            </ul>
+        </p>
+    </div>
+
+    <div class="clausula">
+        <h3>CLÁUSULA TERCERA: PRECIO Y FORMA DE PAGO</h3>
+        <p>
+            El precio de venta del lote de terreno asciende a la suma de <strong>S/ {{ venta.precio_final|floatformat:2 }}</strong> (SON: [Monto en letras] SOLES).
+        </p>
+        <p>
+            La forma de pago acordada es: <strong>{{ venta.get_tipo_venta_display }}</strong>.
+        </p>
+        {% if venta.tipo_venta == 'plazos' %}
+            <p>El pago se realizará en {{ venta.cuotas.count }} cuotas mensuales de S/ {{ venta.cuotas.first.monto|floatformat:2 }} cada una.</p>
+        {% endif %}
+    </div>
+
+    <p>
+        Ambas partes declaran su conformidad con todas las cláusulas del presente contrato y se firman en señal de aceptación en la ciudad de Lima, a los {{ venta.fecha_venta|date:"d" }} días del mes de {{ venta.fecha_venta|date:"F" }} de {{ venta.fecha_venta|date:"Y" }}.
+    </p>
+
+    <div class="firma">
+        <div style="display: inline-block; margin-right: 150px;">
+            <div class="firma-linea">LA VENDEDORA</div>
+        </div>
+        <div style="display: inline-block;">
+            <div class="firma-linea">EL COMPRADOR</div>
+        </div>
+    </div>
+
+</body>
+</html>

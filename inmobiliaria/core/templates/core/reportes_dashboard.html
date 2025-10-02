@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Reportes</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        .report-list { list-style: none; padding: 0; }
+        .report-list li { margin-bottom: 10px; }
+        .report-list a {
+            text-decoration: none;
+            color: #007bff;
+            font-size: 1.2em;
+            display: block;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .report-list a:hover {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard de Reportes</h1>
+    <ul class="report-list">
+        <li><a href="{% url 'core:reporte_cuentas_por_cobrar' %}">Reporte de Cuentas por Cobrar</a></li>
+        <li><a href="{% url 'core:reporte_ventas' %}">Reporte de Ventas</a></li>
+    </ul>
+</body>
+</html>

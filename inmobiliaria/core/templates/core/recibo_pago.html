@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recibo de Pago</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; width: 300px; margin: 0 auto; padding: 20px; border: 1px solid #ccc; }
+        h2 { text-align: center; margin-top: 0; }
+        .info { margin-bottom: 15px; }
+        .info-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .total { font-weight: bold; font-size: 1.2em; border-top: 1px dashed #000; padding-top: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h2>INMOBILIARIA XYZ S.A.C.</h2>
+    <p style="text-align: center;">RUC: 20XXXXXXXXX<br>Av. Siempre Viva 123</p>
+
+    <div class="info">
+        <div class="info-item"><span>Recibo N°:</span> <span>{{ pago.id|stringformat:"05d" }}</span></div>
+        <div class="info-item"><span>Fecha:</span> <span>{{ pago.fecha_pago|date:"d/m/Y" }}</span></div>
+        <hr>
+        <div class="info-item"><span>Cliente:</span> <span>{{ pago.cuota.venta.cliente.nombre_completo }}</span></div>
+        <div class="info-item"><span>DNI:</span> <span>{{ pago.cuota.venta.cliente.dni }}</span></div>
+    </div>
+
+    <h4>Detalle del Pago</h4>
+    <div class="info">
+        <div class="info-item">
+            <span>Concepto:</span>
+            <span>Pago Cuota {{ pago.cuota.numero_cuota }}</span>
+        </div>
+        <div class="info-item">
+            <span>Proyecto:</span>
+            <span>{{ pago.cuota.venta.lote.proyecto.nombre }}</span>
+        </div>
+        <div class="info-item">
+            <span>Lote:</span>
+            <span>Mz: {{ pago.cuota.venta.lote.manzana }} Lt: {{ pago.cuota.venta.lote.numero_lote }}</span>
+        </div>
+        <div class="info-item">
+            <span>Método:</span>
+            <span>{{ pago.metodo_pago }}</span>
+        </div>
+    </div>
+
+    <div class="info total">
+        <div class="info-item">
+            <span>TOTAL PAGADO:</span>
+            <span>S/ {{ pago.monto|floatformat:2 }}</span>
+        </div>
+    </div>
+
+    <p style="text-align: center; margin-top: 20px;">¡Gracias por su pago!</p>
+</body>
+</html>

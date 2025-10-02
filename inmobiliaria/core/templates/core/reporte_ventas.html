@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Ventas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .filter-form { margin-bottom: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .summary { display: flex; justify-content: space-around; margin-bottom: 30px; }
+        .summary-item { text-align: center; padding: 20px; border: 1px solid #eee; border-radius: 8px; }
+        .chart-container { width: 45%; margin-bottom: 30px; }
+        .charts-wrapper { display: flex; justify-content: space-around; flex-wrap: wrap; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Ventas</h1>
+
+    <form method="get" class="filter-form">
+        <label for="start_date">Fecha Inicio:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date|default:'' }}">
+        <label for="end_date">Fecha Fin:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date|default:'' }}">
+        <button type="submit">Filtrar</button>
+    </form>
+
+    <div class="summary">
+        <div class="summary-item">
+            <h3>Total de Ventas</h3>
+            <p>{{ total_ventas }}</p>
+        </div>
+        <div class="summary-item">
+            <h3>Monto Total Vendido</h3>
+            <p>S/ {{ monto_total_vendido|floatformat:2 }}</p>
+        </div>
+    </div>
+
+    <div class="charts-wrapper">
+        <div class="chart-container">
+            <h2>Ventas por Proyecto</h2>
+            <canvas id="proyectosChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h2>Ventas por Promotor</h2>
+            <canvas id="promotoresChart"></canvas>
+        </div>
+    </div>
+
+    <h2>Detalle de Ventas</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID Venta</th>
+                <th>Fecha</th>
+                <th>Proyecto</th>
+                <th>Lote</th>
+                <th>Cliente</th>
+                <th>Promotor</th>
+                <th>Precio Final</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for venta in ventas %}
+            <tr>
+                <td>{{ venta.id }}</td>
+                <td>{{ venta.fecha_venta|date:"d/m/Y" }}</td>
+                <td>{{ venta.lote.proyecto.nombre }}</td>
+                <td>{{ venta.lote }}</td>
+                <td>{{ venta.cliente.nombre_completo }}</td>
+                <td>{{ venta.promotor.username|default:"N/A" }}</td>
+                <td>S/ {{ venta.precio_final|floatformat:2 }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        // Gráfico de Ventas por Proyecto
+        const proyectosCtx = document.getElementById('proyectosChart').getContext('2d');
+        new Chart(proyectosCtx, {
+            type: 'pie',
+            data: {
+                labels: [{% for item in ventas_por_proyecto %}"{{ item.lote__proyecto__nombre }}",{% endfor %}],
+                datasets: [{
+                    label: 'Monto Vendido',
+                    data: [{% for item in ventas_por_proyecto %}{{ item.monto }},{% endfor %}],
+                    backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF'],
+                }]
+            }
+        });
+
+        // Gráfico de Ventas por Promotor
+        const promotoresCtx = document.getElementById('promotoresChart').getContext('2d');
+        new Chart(promotoresCtx, {
+            type: 'bar',
+            data: {
+                labels: [{% for item in ventas_por_promotor %}"{{ item.promotor__username }}",{% endfor %}],
+                datasets: [{
+                    label: 'Cantidad de Ventas',
+                    data: [{% for item in ventas_por_promotor %}{{ item.cantidad }},{% endfor %}],
+                    backgroundColor: '#36A2EB',
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

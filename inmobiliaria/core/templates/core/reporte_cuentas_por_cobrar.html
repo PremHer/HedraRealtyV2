@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Cuentas por Cobrar</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1, h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .total-row { font-weight: bold; background-color: #f9f9f9; }
+        .vencida { color: #d9534f; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Reporte de Cuentas por Cobrar</h1>
+    <p>Fecha del reporte: {% now "d/m/Y" %}</p>
+
+    <h2>Cuotas Vencidas</h2>
+    {% if cuotas_vencidas %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Lote</th>
+                    <th>N° Cuota</th>
+                    <th>Fecha Venc.</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cuota in cuotas_vencidas %}
+                <tr class="vencida">
+                    <td>{{ cuota.venta.cliente.nombre_completo }}</td>
+                    <td>{{ cuota.venta.lote }}</td>
+                    <td>{{ cuota.numero_cuota }}</td>
+                    <td>{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</td>
+                    <td>S/ {{ cuota.monto|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="4">Total Vencido</td>
+                    <td>S/ {{ total_vencido|floatformat:2 }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    {% else %}
+        <p>No hay cuotas vencidas.</p>
+    {% endif %}
+
+    <h2>Cuotas por Vencer</h2>
+    {% if cuotas_por_vencer %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Lote</th>
+                    <th>N° Cuota</th>
+                    <th>Fecha Venc.</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cuota in cuotas_por_vencer %}
+                <tr>
+                    <td>{{ cuota.venta.cliente.nombre_completo }}</td>
+                    <td>{{ cuota.venta.lote }}</td>
+                    <td>{{ cuota.numero_cuota }}</td>
+                    <td>{{ cuota.fecha_vencimiento|date:"d/m/Y" }}</td>
+                    <td>S/ {{ cuota.monto|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="4">Total por Vencer</td>
+                    <td>S/ {{ total_por_vencer|floatformat:2 }}</td>
+                </tr>
+            </tfoot>
+        </table>
+    {% else %}
+        <p>No hay cuotas por vencer.</p>
+    {% endif %}
+
+</body>
+</html>
